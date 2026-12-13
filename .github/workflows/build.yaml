@@ -94,7 +94,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Both architectures under the same tags: latest, and the commit
+  # Both architectures under the same tags: latest, the build's UTC date and time (YYYYMMDD-HHmmss: ordered, for
+  # dependency update tools, which can't order commit hashes), and the commit
   merge:
     needs: build
     if: github.event_name != 'pull_request'
@@ -128,6 +129,7 @@ jobs:
           images: ${{ env.IMAGE }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value={{date 'YYYYMMDD-HHmmss' tz='UTC'}},enable={{is_default_branch}}
             type=sha,format=long
 
       - id: index

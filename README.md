@@ -8,8 +8,7 @@ sets: [GitHub's runner image](https://github.com/actions/runner/pkgs/container/a
   container's `/tmp` (`build-dir`), not under `/nix`, which may be a persistent volume.
 - **The [Attic](https://github.com/zhaofengli/attic) client** (`attic`), to push to an Attic binary cache.
 
-For `linux/amd64` and `linux/arm64`. Published as `ghcr.io/sebastka/nix-actions-runner` (`latest`, and
-`sha-<commit>`) from `master`, with SLSA provenance and SBOM attestations, and a keyless cosign signature:
+For `linux/amd64` and `linux/arm64`. Published as `ghcr.io/sebastka/nix-actions-runner` (`latest`, the build's UTC date and time `YYYYMMDD-HHmmss`, which sorts, for dependency update tools such as Renovate, and `sha-<commit>`) from `master`, with SLSA provenance and SBOM attestations, and a keyless cosign signature:
 
 ```sh
 cosign verify ghcr.io/sebastka/nix-actions-runner:latest \
