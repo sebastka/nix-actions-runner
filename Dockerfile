@@ -14,7 +14,7 @@ RUN nix="$(dirname "$(dirname "$(readlink -f /root/.nix-profile/bin/nix)")")" \
     && nix --extra-experimental-features nix-command copy --no-check-sigs --to /out "${nix}" \
     && echo "${nix}" > /out/nix-path
 
-FROM ghcr.io/actions/actions-runner:2.339.0@sha256:10b27a808cadac719f97ba54e0aad3f97de2809fae33a9d7c0e7173147952359
+FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 
 # nixpkgs commit the Attic client comes from: the nixos-unstable head (bumped by Renovate), already built on
 # cache.nixos.org
