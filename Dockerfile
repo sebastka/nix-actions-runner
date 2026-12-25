@@ -18,7 +18,7 @@ FROM ghcr.io/actions/actions-runner:2.339.1@sha256:c42d2486c3e48af611257202bf161
 
 # nixpkgs commit the Attic client comes from: the nixos-unstable head (bumped by Renovate), already built on
 # cache.nixos.org
-ARG NIXPKGS_REV=23bf3288d87fd6d46b0f2ef6e7050b770839f5d6
+ARG NIXPKGS_REV=cdaea047fcab9e534ffff5011e32872ec500665d
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
